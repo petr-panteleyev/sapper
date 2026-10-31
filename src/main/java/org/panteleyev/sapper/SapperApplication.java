@@ -7,9 +7,9 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import static java.util.Objects.requireNonNull;
-import static org.panteleyev.sapper.GlobalContext.files;
-import static org.panteleyev.sapper.GlobalContext.scoreboard;
-import static org.panteleyev.sapper.GlobalContext.settings;
+import static org.panteleyev.sapper.ApplicationFiles.files;
+import static org.panteleyev.sapper.score.Scoreboard.scoreboard;
+import static org.panteleyev.sapper.settings.Settings.settings;
 
 public class SapperApplication extends Application {
     private static final int FONT_SIZE = 14;

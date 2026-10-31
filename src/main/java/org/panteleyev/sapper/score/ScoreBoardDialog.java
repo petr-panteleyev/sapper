@@ -22,12 +22,12 @@ import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
 import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.sapper.Constants.UI;
-import static org.panteleyev.sapper.GlobalContext.scoreboard;
 import static org.panteleyev.sapper.Styles.DIALOG_STYLE_SHEET;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_DATE;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_MINEFIELD;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_RESULTS;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_TIME;
+import static org.panteleyev.sapper.score.Scoreboard.scoreboard;
 
 public class ScoreBoardDialog extends BaseDialog<Object> {
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("m 'minutes' s 'seconds'");

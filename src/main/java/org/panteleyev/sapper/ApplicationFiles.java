@@ -1,11 +1,9 @@
-/*
- Copyright © 2024-2025 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright © 2024-2026 Petr Panteleyev
+// SPDX-License-Identifier: BSD-2-Clause
 package org.panteleyev.sapper;
 
-import org.panteleyev.commons.functional.Result;
 import org.panteleyev.freedesktop.directory.XDGBaseDirectory;
+import org.panteleyev.functional.Result;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -53,7 +51,13 @@ public class ApplicationFiles {
 
     private final Map<AppFile, Path> fileMap = new EnumMap<>(AppFile.class);
 
-    public ApplicationFiles() {
+    private static final ApplicationFiles FILES = new ApplicationFiles();
+
+    public static ApplicationFiles files() {
+        return FILES;
+    }
+
+    private ApplicationFiles() {
         if (isLinux()) {
             configDirectory = XDGBaseDirectory.getConfigHome()
                     .resolve(PACKAGE_NAME)

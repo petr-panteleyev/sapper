@@ -1,0 +1,26 @@
+<!-- Copyright © 2026 Petr Panteleyev -->
+<!-- SPDX-License-Identifier: BSD-2-Clause -->
+<assembly>
+    <id>linux-x86_64</id>
+    <formats>
+        <format>tar.gz</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <fileSets>
+        <fileSet>
+            <directory>${project.basedir}/target/dist/Sapper</directory>
+            <outputDirectory>sapper-${project.version}</outputDirectory>
+            <includes>
+                <include>**/*</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>bin</directory>
+            <outputDirectory>sapper-${project.version}</outputDirectory>
+            <includes>
+                <include>sapper.sh</include>
+            </includes>
+            <fileMode>0755</fileMode>
+        </fileSet>
+    </fileSets>
+</assembly>

@@ -1,5 +1,9 @@
 # Sapper
 
+[![License](./docs/license-bsd-2.svg)](LICENSE)
+![Java](./docs/java-27.svg)
+![JavaFX](./docs/javafx-27.svg)
+
 Yet another Sapper game.
 
 ![Big Board](docs/board_big.png)

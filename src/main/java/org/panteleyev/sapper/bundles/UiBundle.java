@@ -5,6 +5,7 @@ package org.panteleyev.sapper.bundles;
 import java.util.ListResourceBundle;
 
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_ABOUT;
+import static org.panteleyev.sapper.bundles.Internationalization.I18N_CREATE_DESKTOP_ENTRY;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_DATE;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_EXIT;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_FILE;
@@ -45,6 +46,7 @@ public class UiBundle extends ListResourceBundle {
                 {I18N_LARGE_GAME, "Large"},
                 {I18N_MEDIUM_GAME, "Medium"},
                 {I18N_SMALL_GAME, "Small"},
+                {I18N_CREATE_DESKTOP_ENTRY, "Create Desktop Entry"},
         };
     }
 }

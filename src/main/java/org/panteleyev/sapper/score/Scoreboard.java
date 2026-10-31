@@ -1,7 +1,5 @@
-/*
- Copyright © 2024 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright © 2024-2026 Petr Panteleyev
+// SPDX-License-Identifier: BSD-2-Clause
 package org.panteleyev.sapper.score;
 
 import org.panteleyev.sapper.ApplicationFiles;
@@ -20,7 +18,7 @@ import java.util.Map;
 
 import static java.lang.Integer.parseInt;
 import static java.lang.Long.parseLong;
-import static org.panteleyev.sapper.GlobalContext.files;
+import static org.panteleyev.sapper.ApplicationFiles.files;
 import static org.panteleyev.sapper.XMLUtils.appendElement;
 import static org.panteleyev.sapper.XMLUtils.createDocument;
 import static org.panteleyev.sapper.XMLUtils.readDocument;
@@ -40,7 +38,13 @@ public class Scoreboard {
 
     private final Map<BoardSize, List<GameScore>> scores = new HashMap<>();
 
-    public Scoreboard() {
+    private static final Scoreboard SCOREBOARD = new Scoreboard();
+
+    public static Scoreboard scoreboard() {
+        return SCOREBOARD;
+    }
+
+    private Scoreboard() {
         scores.put(BoardSize.SMALL, new ArrayList<>());
         scores.put(BoardSize.MEDIUM, new ArrayList<>());
         scores.put(BoardSize.BIG, new ArrayList<>());

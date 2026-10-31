@@ -1,16 +1,15 @@
 # Build
 
 Prerequisites:
-- JDK 25+
-- JavaFX 26
-- Maven 3.9.14
+
+- JDK 27
+- JavaFX 27
+- Maven 3.9.+
 
 ```shell script
-export JAVA_HOME=/path/to/jdk25
+export JAVA_HOME=/path/to/jdk27
 mvn clean verify
 ```
-
-Application JAR and all dependencies will be placed in ```target/jmods```.
 
 # Run
 
@@ -20,29 +19,32 @@ mvn exec:exec@run
 
 # Binary Distribution
 
-Download and unpack [JavaFX JMODs distribution](https://jdk.java.net/javafx26/).
+Download and unpack [JavaFX JMODs distribution](https://jdk.java.net/javafx27/).
 
 ```shell
-export JAVAFX_JMODS=/path/to/javafx-jmods-{javafx-version}
-mvn -DskipTests=true clean verify jpackage:jpackage
+export JAVAFX_JMODS=/path/to/javafx-jmods-27
 ```
 
 ## OS X and MS Windows
 
-On these platfors ```target/dist``` directory will contain an installation package.
+```shell
+mvn -DskipTests=true clean verify jpackage:jpackage
+```
+
+```target/dist``` directory will contain an installation package.
 
 ## Linux
 
-On Linux ```target/dist``` directory will contain an application image that can be moved to the desired location
-and launched as ```Sapper/bin/Sapper```.
-
-There is a convenience script ```bin/install.sh``` that can be used to automatically install and create desktop link
-file ```$HOME/.local/share/applications/sapper.desktop```
-
-**Example**:
-
 ```shell
-./bin/install.sh ~/apps
+mvn -DskipTests=true clean verify jpackage:jpackage assembly:single
 ```
 
-An application will be installed into ```~/apps/sapper``` directory.
+```target``` directory will contain tarboll named as `sapper-${project.version}-linux-x86_64.tar.gz` with the folowing
+structure:
+
+```text
+sapper-${project.version}/
+├── sapper.sh
+├── bin/
+└── lib/
+```

@@ -16,9 +16,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 public final class XMLUtils {
-    private static final DocumentBuilderFactory DOCUMENT_BUILDER_FACTORY = DocumentBuilderFactory.newInstance();
-    private static final TransformerFactory TRANSFORMER_FACTORY = TransformerFactory.newInstance();
-
     private XMLUtils() {
     }
 
@@ -35,7 +32,7 @@ public final class XMLUtils {
 
     public static Element createDocument(String rootElementName) {
         try {
-            var docBuilder = DOCUMENT_BUILDER_FACTORY.newDocumentBuilder();
+            var docBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
 
             var doc = docBuilder.newDocument();
             var rootElement = doc.createElement(rootElementName);
@@ -49,7 +46,7 @@ public final class XMLUtils {
 
     public static Element readDocument(InputStream in) {
         try {
-            var docBuilder = DOCUMENT_BUILDER_FACTORY.newDocumentBuilder();
+            var docBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
             var doc = docBuilder.parse(in);
             return doc.getDocumentElement();
         } catch (Exception ex) {
@@ -59,7 +56,7 @@ public final class XMLUtils {
 
     public static void writeDocument(Document document, OutputStream outputStream) {
         try {
-            var transformer = TRANSFORMER_FACTORY.newTransformer();
+            var transformer = TransformerFactory.newInstance().newTransformer();
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
             transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
             transformer.transform(new DOMSource(document), new StreamResult(outputStream));

@@ -1,12 +1,8 @@
-/*
- Copyright © 2024 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright © 2024-2026 Petr Panteleyev
+// SPDX-License-Identifier: BSD-2-Clause
 package org.panteleyev.sapper.game;
 
 public final class Cell {
-    private static final int MAX_MINES = 8;
-
     static final int EMPTY          = 0b001_0000;
     static final int MINE           = 0b010_0000;
     static final int FLAG_MASK      = 0b100_0000;
@@ -35,15 +31,11 @@ public final class Cell {
     }
 
     public static boolean isExplored(int value) {
-        return value <= MAX_MINES;
+        return value <= Board.MAX_MINES;
     }
 
     public static int toggleFlag(int value) {
         return value ^ FLAG_MASK;
-    }
-
-    public static int putMine(int value) {
-        return (value ^ MINE) & (~EMPTY);
     }
 
     private Cell() {

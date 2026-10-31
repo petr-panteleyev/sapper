@@ -14,13 +14,15 @@ import static org.panteleyev.sapper.game.BoardSize.MAX_WIDTH;
 final class Board {
     private static final Random RANDOM = new Random(System.currentTimeMillis());
 
+    /// Initial area that is guaranteed to be free from mines. Includes central point of the fist user click and 8
+    /// neighbours.
     private static final int[] CLEAN_AREA_INIT = new int[]{
             Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE,
             Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE,
             Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE
     };
 
-    private static final int MAX_MINES = 8;
+    static final int MAX_MINES = 8;
 
     private final int[] board = new int[MAX_WIDTH * MAX_HEIGHT];
 
@@ -50,11 +52,9 @@ final class Board {
         return remainingMines;
     }
 
-    /**
-     * Seeds board with mines and makes sure center and surrounding area is empty.
-     *
-     * @param center center of the free area
-     */
+    /// Seeds board with mines and makes sure center and surrounding area is empty.
+    ///
+    /// @param center center of the free area
     void initialize(int center) {
         var cleanArea = getCleanArea(center, width, size);
 
@@ -65,13 +65,11 @@ final class Board {
                 .forEach(x -> board[x] = Cell.MINE);
     }
 
-    /**
-     * Toggles flag on unopened cell.
-     *
-     * @param x position
-     * @return resulting cell value
-     * @throws IllegalArgumentException in case of attempt to toggle flag on opened cell
-     */
+    /// Toggles flag on unopened cell.
+    ///
+    /// @param x position
+    /// @return resulting cell value
+    /// @throws IllegalArgumentException in case of attempt to toggle flag on opened cell
     int toggleFlag(int x) {
         var value = board[x];
         if (value <= MAX_MINES) {

@@ -1,7 +1,5 @@
-/*
- Copyright © 2024 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright © 2024-2026 Petr Panteleyev
+// SPDX-License-Identifier: BSD-2-Clause
 package org.panteleyev.sapper.game;
 
 import org.junit.jupiter.params.ParameterizedTest;
@@ -43,18 +41,5 @@ public class CellTest {
     @MethodSource("testToggleFlagArguments")
     public void testToggleFlag(int value, int expected) {
         assertEquals(expected, Cell.toggleFlag(value));
-    }
-
-    private static List<Arguments> testPutMineArguments() {
-        return List.of(
-               Arguments.of(Cell.EMPTY, Cell.MINE),
-               Arguments.of(Cell.EMPTY_WITH_FLAG, Cell.MINE_WITH_FLAG)
-        );
-    }
-
-    @ParameterizedTest
-    @MethodSource("testPutMineArguments")
-    public void testPutMine(int value, int expected) {
-        assertEquals(expected, Cell.putMine(value));
     }
 }

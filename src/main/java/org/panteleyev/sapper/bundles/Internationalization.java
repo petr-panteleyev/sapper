@@ -21,6 +21,7 @@ public final class Internationalization {
     public static final String I18N_LARGE_GAME = "I18N_LARGE_GAME";
     public static final String I18N_MEDIUM_GAME = "I18N_MEDIUM_GAME";
     public static final String I18N_SMALL_GAME = "I18N_SMALL_GAME";
+    public static final String I18N_CREATE_DESKTOP_ENTRY = "I18N_CREATE_DESKTOP_ENTRY";
 
     private Internationalization() {
     }

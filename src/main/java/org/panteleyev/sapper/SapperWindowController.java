@@ -27,6 +27,10 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import org.panteleyev.freedesktop.Utility;
+import org.panteleyev.freedesktop.entry.DesktopEntryBuilder;
+import org.panteleyev.freedesktop.entry.DesktopEntryType;
+import org.panteleyev.freedesktop.menu.Category;
 import org.panteleyev.fx.Controller;
 import org.panteleyev.sapper.game.BoardSize;
 import org.panteleyev.sapper.game.Cell;
@@ -35,11 +39,14 @@ import org.panteleyev.sapper.game.GameStatus;
 import org.panteleyev.sapper.score.GameScore;
 import org.panteleyev.sapper.score.ScoreBoardDialog;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.requireNonNull;
+import static org.panteleyev.freedesktop.Utility.isLinux;
+import static org.panteleyev.freedesktop.entry.DesktopEntryBuilder.localeString;
 import static org.panteleyev.fx.factories.MenuFactory.menu;
 import static org.panteleyev.fx.factories.MenuFactory.menuBar;
 import static org.panteleyev.fx.factories.MenuFactory.menuItem;
@@ -49,8 +56,6 @@ import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.sapper.Constants.APP_TITLE;
 import static org.panteleyev.sapper.Constants.UI;
-import static org.panteleyev.sapper.GlobalContext.scoreboard;
-import static org.panteleyev.sapper.GlobalContext.settings;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_CUSTOM_GAME;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_LARGE_GAME;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_MEDIUM_GAME;
@@ -58,6 +63,7 @@ import static org.panteleyev.sapper.Shortcuts.SHORTCUT_NEW_GAME;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_RESULTS;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_SMALL_GAME;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_ABOUT;
+import static org.panteleyev.sapper.bundles.Internationalization.I18N_CREATE_DESKTOP_ENTRY;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_EXIT;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_FILE;
 import static org.panteleyev.sapper.bundles.Internationalization.I18N_GAME;
@@ -71,6 +77,8 @@ import static org.panteleyev.sapper.bundles.Internationalization.I18N_USER_GAME;
 import static org.panteleyev.sapper.game.BoardSize.MAX_HEIGHT;
 import static org.panteleyev.sapper.game.BoardSize.MAX_WIDTH;
 import static org.panteleyev.sapper.game.BoardSize.STANDARD_SIZES;
+import static org.panteleyev.sapper.score.Scoreboard.scoreboard;
+import static org.panteleyev.sapper.settings.Settings.settings;
 
 public class SapperWindowController extends Controller implements Game.CellChangeCallback, Game.GameStatusChangeCallback {
     private static final int CELL_SIZE = 40;
@@ -192,8 +200,14 @@ public class SapperWindowController extends Controller implements Game.CellChang
 
     private MenuBar createMainMenu() {
         buildCustomGamesMenu();
+
+        var desktopEntryMenuItem = menuItem(string(UI, I18N_CREATE_DESKTOP_ENTRY),
+                _ -> onCreateDesktopEntry());
+
         return menuBar(
                 menu(string(UI, I18N_FILE),
+                        isLinux() ? desktopEntryMenuItem : null,
+                        isLinux() ? new SeparatorMenuItem() : null,
                         menuItem(string(UI, I18N_EXIT), _ -> onExit())
                 ),
                 menu(string(UI, I18N_GAME),
@@ -411,5 +425,26 @@ public class SapperWindowController extends Controller implements Game.CellChang
         label.setTextFill(Color.RED);
         label.setAlignment(Pos.CENTER_RIGHT);
         return label;
+    }
+
+    private void onCreateDesktopEntry() {
+        if (!isLinux()) return;
+
+        Utility.getExecutablePath().ifPresent(command -> {
+            var execFile = new File(command);
+            var rootDir = execFile.getParentFile().getParentFile().getAbsolutePath();
+
+            var desktopEntry = new DesktopEntryBuilder(DesktopEntryType.APPLICATION)
+                    .version(DesktopEntryBuilder.VERSION_1_5)
+                    .name("Sapper")
+                    .name(localeString("Сапёр", "ru_RU"))
+                    .categories(List.of(Category.GAME, Category.JAVA))
+                    .comment("Sapper game")
+                    .comment(localeString("Игра Сапёр", "ru_RU"))
+                    .exec("\"" + command + "\"")
+                    .icon(rootDir + "/lib/Sapper.png")
+                    .build();
+            desktopEntry.write("sapper");
+        });
     }
 }
