@@ -8,7 +8,7 @@ Prerequisites:
 
 ```shell script
 export JAVA_HOME=/path/to/jdk27
-mvn clean verify
+mvn
 ```
 
 # Run

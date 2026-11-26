@@ -1,8 +1,8 @@
 # Sapper
 
-[![License](./docs/license-bsd-2.svg)](LICENSE)
-![Java](./docs/java-27.svg)
-![JavaFX](./docs/javafx-27.svg)
+[![License](badges/license-mit.svg)](LICENSE)
+![Java](badges/java-27.svg)
+![JavaFX](badges/javafx-27.svg)
 
 Yet another Sapper game.
 

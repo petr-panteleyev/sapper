@@ -1,5 +1,5 @@
-// Copyright © 2024-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.sapper;
 
 import javafx.event.ActionEvent;
@@ -32,6 +32,7 @@ import org.panteleyev.freedesktop.entry.DesktopEntryBuilder;
 import org.panteleyev.freedesktop.entry.DesktopEntryType;
 import org.panteleyev.freedesktop.menu.Category;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.sapper.bundles.I18N;
 import org.panteleyev.sapper.game.BoardSize;
 import org.panteleyev.sapper.game.Cell;
 import org.panteleyev.sapper.game.Game;
@@ -51,7 +52,6 @@ import static org.panteleyev.fx.factories.MenuFactory.menu;
 import static org.panteleyev.fx.factories.MenuFactory.menuBar;
 import static org.panteleyev.fx.factories.MenuFactory.menuItem;
 import static org.panteleyev.fx.factories.StringFactory.ELLIPSIS;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.sapper.Constants.APP_TITLE;
@@ -62,18 +62,6 @@ import static org.panteleyev.sapper.Shortcuts.SHORTCUT_MEDIUM_GAME;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_NEW_GAME;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_RESULTS;
 import static org.panteleyev.sapper.Shortcuts.SHORTCUT_SMALL_GAME;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_ABOUT;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_CREATE_DESKTOP_ENTRY;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_EXIT;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_FILE;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_GAME;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_HELP;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_LARGE_GAME;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_MEDIUM_GAME;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_NEW;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_RESULTS;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_SMALL_GAME;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_USER_GAME;
 import static org.panteleyev.sapper.game.BoardSize.MAX_HEIGHT;
 import static org.panteleyev.sapper.game.BoardSize.MAX_WIDTH;
 import static org.panteleyev.sapper.game.BoardSize.STANDARD_SIZES;
@@ -98,10 +86,10 @@ public class SapperWindowController extends Controller implements Game.CellChang
             BoardSize.SMALL, SHORTCUT_SMALL_GAME
     );
 
-    private static final Map<BoardSize, String> GAME_NAME_MAP = Map.of(
-            BoardSize.BIG, I18N_LARGE_GAME,
-            BoardSize.MEDIUM, I18N_MEDIUM_GAME,
-            BoardSize.SMALL, I18N_SMALL_GAME
+    private static final Map<BoardSize, I18N> GAME_NAME_MAP = Map.of(
+            BoardSize.BIG, I18N.LARGE_GAME,
+            BoardSize.MEDIUM, I18N.MEDIUM_GAME,
+            BoardSize.SMALL, I18N.SMALL_GAME
     );
 
     private BoardSize boardSize = BoardSize.BIG;
@@ -114,7 +102,7 @@ public class SapperWindowController extends Controller implements Game.CellChang
     private final ImageView controlButtonImageView = controlButtonImageView();
     private final GridPane grid = new GridPane();
 
-    private final Menu customGameMenu = menu(string(UI, I18N_USER_GAME, ELLIPSIS));
+    private final Menu customGameMenu = menu(UI.get(I18N.USER_GAME, ELLIPSIS));
     private final MenuItem newCustomGameMenuItem = newCustomGameMenuItem();
 
     private static final Color[] NUMBER_COLORS = {
@@ -201,16 +189,16 @@ public class SapperWindowController extends Controller implements Game.CellChang
     private MenuBar createMainMenu() {
         buildCustomGamesMenu();
 
-        var desktopEntryMenuItem = menuItem(string(UI, I18N_CREATE_DESKTOP_ENTRY),
+        var desktopEntryMenuItem = menuItem(UI.get(I18N.CREATE_DESKTOP_ENTRY),
                 _ -> onCreateDesktopEntry());
 
         return menuBar(
-                menu(string(UI, I18N_FILE),
+                menu(UI.get(I18N.FILE),
                         isLinux() ? desktopEntryMenuItem : null,
                         isLinux() ? new SeparatorMenuItem() : null,
-                        menuItem(string(UI, I18N_EXIT), _ -> onExit())
+                        menuItem(UI.get(I18N.EXIT), _ -> onExit())
                 ),
-                menu(string(UI, I18N_GAME),
+                menu(UI.get(I18N.GAME),
                         newGameMenuItem(BoardSize.BIG),
                         newGameMenuItem(BoardSize.MEDIUM),
                         newGameMenuItem(BoardSize.SMALL),
@@ -219,8 +207,8 @@ public class SapperWindowController extends Controller implements Game.CellChang
                         new SeparatorMenuItem(),
                         resultsMenuItem()
                 ),
-                menu(string(UI, I18N_HELP),
-                        menuItem(string(UI, I18N_ABOUT, ELLIPSIS), _ -> new AboutDialog(this).showAndWait()))
+                menu(UI.get(I18N.HELP),
+                        menuItem(UI.get(I18N.ABOUT, ELLIPSIS), _ -> new AboutDialog(this).showAndWait()))
         );
     }
 
@@ -346,20 +334,20 @@ public class SapperWindowController extends Controller implements Game.CellChang
 
     private MenuItem newGameMenuItem(BoardSize boardSize) {
         var gameNameKey = requireNonNull(GAME_NAME_MAP.get(boardSize));
-        var menuItem = menuItem(string(UI, gameNameKey), _ -> newGame(boardSize));
+        var menuItem = menuItem(UI.get(gameNameKey), _ -> newGame(boardSize));
         menuItem.setAccelerator(requireNonNull(ACCELERATOR_MAP.get(boardSize)));
         return menuItem;
     }
 
     private MenuItem newCustomGameMenuItem() {
-        var menuItem = new MenuItem(string(UI, I18N_NEW, ELLIPSIS));
+        var menuItem = new MenuItem(UI.get(I18N.NEW, ELLIPSIS));
         menuItem.setOnAction(_ -> onCustomGame());
         menuItem.setAccelerator(SHORTCUT_CUSTOM_GAME);
         return menuItem;
     }
 
     private MenuItem resultsMenuItem() {
-        var menuItem = new MenuItem(string(UI, I18N_RESULTS));
+        var menuItem = new MenuItem(UI.get(I18N.RESULTS));
         menuItem.setOnAction(_ -> new ScoreBoardDialog(this, boardSize).showAndWait());
         menuItem.setAccelerator(SHORTCUT_RESULTS);
         return menuItem;

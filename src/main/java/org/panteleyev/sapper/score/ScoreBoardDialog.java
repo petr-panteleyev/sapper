@@ -1,5 +1,5 @@
-// Copyright © 2024-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.sapper.score;
 
 import javafx.collections.FXCollections;
@@ -11,6 +11,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.sapper.bundles.I18N;
 import org.panteleyev.sapper.game.BoardSize;
 
 import java.time.format.DateTimeFormatter;
@@ -20,13 +21,8 @@ import static org.panteleyev.fx.factories.BoxFactory.hBox;
 import static org.panteleyev.fx.factories.ComboBoxFactory.comboBox;
 import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.sapper.Constants.UI;
 import static org.panteleyev.sapper.Styles.DIALOG_STYLE_SHEET;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_DATE;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_MINEFIELD;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_RESULTS;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_TIME;
 import static org.panteleyev.sapper.score.Scoreboard.scoreboard;
 
 public class ScoreBoardDialog extends BaseDialog<Object> {
@@ -36,19 +32,19 @@ public class ScoreBoardDialog extends BaseDialog<Object> {
 
     private final Label[] gridHeaders = {
             label(""),
-            label(string(UI, I18N_TIME)),
-            label(string(UI, I18N_DATE))
+            label(UI.get(I18N.TIME)),
+            label(UI.get(I18N.DATE))
     };
 
     public ScoreBoardDialog(Controller owner, BoardSize boardSize) {
         super(owner, DIALOG_STYLE_SHEET);
-        setTitle(string(UI, I18N_RESULTS));
+        setTitle(UI.get(I18N.RESULTS));
 
         var items = FXCollections.observableList(scoreboard().getBoardSizes())
                 .sorted(BoardSize.COMPARATOR.reversed());
         var sizeComboBox = comboBox(items);
 
-        var toolBar = hBox(5, label(string(UI, I18N_MINEFIELD, COLON)), sizeComboBox);
+        var toolBar = hBox(5, label(UI.get(I18N.MINEFIELD, COLON)), sizeComboBox);
         toolBar.setAlignment(Pos.CENTER_LEFT);
 
         BorderPane.setMargin(toolBar, new Insets(20, 40, 0, 40));

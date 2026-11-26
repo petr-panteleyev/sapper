@@ -1,5 +1,5 @@
-// Copyright © 2024-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 module sapper {
     requires java.xml;
 
@@ -10,6 +10,7 @@ module sapper {
     requires org.panteleyev.fx;
     requires org.panteleyev.freedesktop;
     requires org.panteleyev.functional;
+    requires org.panteleyev.util;
 
     exports org.panteleyev.sapper;
     exports org.panteleyev.sapper.score;

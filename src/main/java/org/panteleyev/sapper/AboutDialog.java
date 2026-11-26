@@ -1,13 +1,13 @@
-// Copyright © 2024-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.sapper;
 
 import javafx.scene.control.ButtonType;
 import javafx.scene.image.ImageView;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.sapper.bundles.I18N;
 
-import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -15,7 +15,6 @@ import java.util.TimeZone;
 
 import static org.panteleyev.fx.factories.BoxFactory.vBox;
 import static org.panteleyev.fx.factories.LabelFactory.label;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.sapper.Constants.APP_TITLE;
 import static org.panteleyev.sapper.Constants.BUILD_INFO_BUNDLE;
 import static org.panteleyev.sapper.Constants.UI;
@@ -23,7 +22,6 @@ import static org.panteleyev.sapper.Styles.ABOUT_DIALOG_STYLE_SHEET;
 import static org.panteleyev.sapper.Styles.BIG_SPACING;
 import static org.panteleyev.sapper.Styles.SMALL_SPACING;
 import static org.panteleyev.sapper.Styles.STYLE_ABOUT_LABEL;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_ABOUT;
 
 public class AboutDialog extends BaseDialog<Object> {
     private record BuildInformation(String version, String timestamp) {
@@ -34,8 +32,6 @@ public class AboutDialog extends BaseDialog<Object> {
             );
         }
     }
-
-    private static final String YEAR = Integer.toString(LocalDate.now().getYear());
 
     private static final String RUNTIME = System.getProperty("java.vm.version") + " " + System.getProperty("os.arch");
     private static final String VM = System.getProperty("java.vm.name") + " by " + System.getProperty("java.vm.vendor");
@@ -51,7 +47,7 @@ public class AboutDialog extends BaseDialog<Object> {
         setHeaderText(APP_TITLE);
         setGraphic(new ImageView(Picture.ICON.getImage()));
 
-        setTitle(string(UI, I18N_ABOUT));
+        setTitle(UI.get(I18N.ABOUT));
 
         var aboutLabel = label(APP_TITLE + " " + BUILD.version());
         aboutLabel.getStyleClass().add(STYLE_ABOUT_LABEL);
@@ -62,7 +58,7 @@ public class AboutDialog extends BaseDialog<Object> {
         var box = vBox(BIG_SPACING,
                 vBox(SMALL_SPACING, aboutLabel, label("Built on " + LOCAL_FORMATTER.format(timestamp))),
                 vBox(SMALL_SPACING, label("Runtime version: " + RUNTIME), label("VM: " + VM)),
-                vBox(SMALL_SPACING, label("Copyright © " + YEAR + " Petr Panteleyev"))
+                vBox(SMALL_SPACING, label("Copyright (c) Petr Panteleyev"))
         );
 
         getDialogPane().setContent(box);

@@ -1,5 +1,5 @@
-// Copyright © 2024-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.sapper;
 
 import javafx.scene.control.ButtonType;
@@ -10,21 +10,17 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.sapper.bundles.I18N;
 import org.panteleyev.sapper.game.BoardSize;
 
 import java.util.List;
 
 import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.sapper.Constants.UI;
 import static org.panteleyev.sapper.Styles.DIALOG_STYLE_SHEET;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_HEIGHT;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_MINES;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_USER_GAME;
-import static org.panteleyev.sapper.bundles.Internationalization.I18N_WIDTH;
 import static org.panteleyev.sapper.game.BoardSize.MAX_HEIGHT;
 import static org.panteleyev.sapper.game.BoardSize.MAX_WIDTH;
 import static org.panteleyev.sapper.game.BoardSize.MIN_HEIGHT;
@@ -41,7 +37,7 @@ public class BoardSizeDialog extends BaseDialog<BoardSize> {
 
     public BoardSizeDialog(Controller owner) {
         super(owner, DIALOG_STYLE_SHEET);
-        setTitle(string(UI, I18N_USER_GAME));
+        setTitle(UI.get(I18N.USER_GAME));
 
         widthSpinner.valueProperty().addListener((_, _, _) -> adjustMineSpinner());
         heightSpinner.valueProperty().addListener((_, _, _) -> adjustMineSpinner());
@@ -64,9 +60,9 @@ public class BoardSizeDialog extends BaseDialog<BoardSize> {
     private GridPane grid() {
         var grid = gridPane(
                 List.of(
-                        gridRow(label(string(UI, I18N_WIDTH, COLON)), widthSpinner, label(WIDTH_LABEL_TEXT)),
-                        gridRow(label(string(UI, I18N_HEIGHT, COLON)), heightSpinner, label(HEIGHT_LABEL_TEXT)),
-                        gridRow(label(string(UI, I18N_MINES, COLON)), mineSpinner, mineLabel)),
+                        gridRow(label(UI.get(I18N.WIDTH, COLON)), widthSpinner, label(WIDTH_LABEL_TEXT)),
+                        gridRow(label(UI.get(I18N.HEIGHT, COLON)), heightSpinner, label(HEIGHT_LABEL_TEXT)),
+                        gridRow(label(UI.get(I18N.MINES, COLON)), mineSpinner, mineLabel)),
                 List.of(),
                 List.of("gridPane"));
         grid.setMaxWidth(Double.MAX_VALUE);
